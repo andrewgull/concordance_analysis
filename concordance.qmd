@@ -1,0 +1,75 @@
+---
+title: "FISH-TwiMM concordance analysis"
+author: "A.G."
+editor: source
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-depth: 2
+    toc-title: "Contents"
+    toc-expand: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(caret)
+library(gt)
+library(dplyr)
+library(tibble)
+library(purrr)
+library(ggplot2)
+
+source("R/functions.R")
+```
+
+
+```{r}
+#| label: datasets
+#| message: false
+#| warning: false
+#| echo: false
+
+total <- read.csv("data/fish-twimm-total.csv", header = T)
+sv <- read.csv("data/fish-twimm-sv.csv", header = T)
+tn <- read.csv("data/fish-twimm-tn.csv", header = T)
+cnv <- read.csv("data/fish-twimm-cnv.csv", header = T)
+
+datasets <- list(
+  "Total" = total,
+  "Translocations" = tn,
+  "SV" = sv,
+  "CNV" = cnv
+)
+
+results <- build_concordance_all(datasets)
+```
+
+
+```{r}
+#| results: asis
+#| echo: false
+
+for (label in names(results)) {
+  cat("## ", label, "\n\n")
+  print(results[[label]]$confusion)
+  print(results[[label]]$overall)
+  print(results[[label]]$byclass)
+}
+```
+
+
+```{r}
+#| results: asis
+#| echo: false
+
+plots <- plot_agreement_all(datasets)
+for (label in names(plots)) {
+  cat("### ", label, "\n\n")
+  print(plots[[label]])
+  cat("\n\n")
+}
+```
+

@@ -1,0 +1,33 @@
+# R session/history
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# renv - keep the lockfile, ignore the local library itself
+renv/library/
+renv/python/
+renv/staging/
+renv/sandbox/
+renv/local/
+# (renv.lock, renv/activate.R, renv/settings.json should NOT be ignored — keep those tracked)
+
+# Quarto render artifacts
+/.quarto/
+*_files/
+*_cache/
+/_site/
+/_book/
+
+# macOS
+.DS_Store
+
+# Environment / secrets
+.Renviron
+.env
+
+# data
+data/
+
+# html-file
+*.html
